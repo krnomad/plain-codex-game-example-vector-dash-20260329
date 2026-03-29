@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vector Dash</title>
+    <meta
+      name="description"
+      content="Pilot a dart-like craft through a neon lane, thread gates, collect charge shards, and survive the collapse."
+    >
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage-shell">
+        <header class="hud" id="hud" aria-live="polite">
+          <div class="hud-strip">
+            <div class="stat-block">
+              <span class="label">Score</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div class="stat-block">
+              <span class="label">Sector</span>
+              <strong id="sectorValue">1 / 8</strong>
+            </div>
+            <div class="stat-block">
+              <span class="label">Combo</span>
+              <strong id="comboValue">x1</strong>
+            </div>
+            <div class="stat-block">
+              <span class="label">Integrity</span>
+              <strong id="integrityValue">3</strong>
+            </div>
+          </div>
+          <div class="meter-cluster">
+            <div class="meter">
+              <div class="meter-copy">
+                <span class="label">Charge</span>
+                <strong id="chargeValue">58%</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill charge-fill" id="chargeFill"></div>
+              </div>
+            </div>
+            <div class="meter">
+              <div class="meter-copy">
+                <span class="label">Run Progress</span>
+                <strong id="progressValue">0%</strong>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+          <p class="status-line" id="statusLine">Thread the neon lane.</p>
+        </header>
+
+        <div class="stage-frame">
+          <canvas
+            id="game"
+            width="960"
+            height="600"
+            aria-label="Vector Dash playfield"
+          ></canvas>
+
+          <section class="screen screen-start" id="startScreen">
+            <div class="eyebrow">Arcade Vector Run</div>
+            <h1>Vector Dash</h1>
+            <p class="lead">
+              Hold the lane together long enough to lock an escape vector. Thread gates,
+              harvest charge shards, split barrier pulses, and do not clip the mines.
+            </p>
+            <div class="instruction-grid">
+              <div>
+                <span class="instruction-label">Move</span>
+                <p>Arrow keys or WASD</p>
+              </div>
+              <div>
+                <span class="instruction-label">Boost</span>
+                <p>Hold space for speed and streak pressure</p>
+              </div>
+              <div>
+                <span class="instruction-label">Touch</span>
+                <p>Use the on-screen pad and boost key on mobile</p>
+              </div>
+              <div>
+                <span class="instruction-label">Objective</span>
+                <p>Reach sector 8 before your hull or charge gives out</p>
+              </div>
+            </div>
+            <button class="primary-button" id="startButton" type="button">Launch Vector</button>
+            <p class="instruction-note">Press Enter to start. Press R after a crash to restart.</p>
+          </section>
+
+          <section class="screen screen-end hidden" id="endScreen">
+            <div class="eyebrow" id="endEyebrow">Run Complete</div>
+            <h2 id="endTitle">Lane Collapsed</h2>
+            <p class="lead" id="endMessage"></p>
+            <div class="end-stats">
+              <div>
+                <span class="instruction-label">Final Score</span>
+                <strong id="endScore">0</strong>
+              </div>
+              <div>
+                <span class="instruction-label">Best Combo</span>
+                <strong id="endCombo">x1</strong>
+              </div>
+              <div>
+                <span class="instruction-label">Gates Cleared</span>
+                <strong id="endGates">0</strong>
+              </div>
+            </div>
+            <button class="primary-button" id="restartButton" type="button">Dash Again</button>
+          </section>
+
+          <div class="touch-controls" id="touchControls" aria-label="Touch controls">
+            <div class="touch-pad">
+              <button type="button" data-action="up">Up</button>
+              <button type="button" data-action="left">Left</button>
+              <button type="button" data-action="right">Right</button>
+              <button type="button" data-action="down">Down</button>
+            </div>
+            <button class="touch-boost" type="button" data-action="boost">Boost</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
